@@ -13,7 +13,8 @@ import path from "node:path";
 import { config } from "../../config/env.js";
 
 export class AnalyzerService {
-  async analyze(input, format = "txt", language = "en") {
+  async analyze(input, format = "txt", language = "en", options = {}) {
+    input = input.trim();
     let projectPath = input;
     const cloner = new RepositoryCloner();
     let result = null;
@@ -74,8 +75,13 @@ export class AnalyzerService {
           finalModules = [];
 
           const total = modules.length;
+          const aiLimit = options.aiLimit ?? Infinity;
           for (let i = 0; i < total; i++) {
             const mod = modules[i];
+            if (i >= aiLimit) {
+              finalModules.push(mod);
+              continue;
+            }
             console.log(`  [${i + 1}/${total}] Mejorando ${mod.name}...`);
             try {
               const content = await enhancer.enhanceMarkdown(
@@ -105,6 +111,7 @@ export class AnalyzerService {
         entryPoints,
         files,
       });
+      if (!config.ollama.model) return { summary: plainText, repoPath: projectPath };
       try {
         const enhancer = new AiEnhancer();
         const summary = await enhancer.enhance(plainText, format, language);

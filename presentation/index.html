@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>ExplainHub — Entiende cualquier repositorio en minutos</title>
+    <link rel="stylesheet" href="deck.css" />
+  </head>
+  <body>
+    <main class="stage" id="stage">
+      <!-- 1 · Portada -->
+      <section class="slide cover is-active" data-title="Portada" aria-label="Portada">
+        <div class="cover-grid" aria-hidden="true"></div>
+
+        <header class="chrome">
+          <span class="brand"><span class="brand-mark"></span>ExplainHub</span>
+          <span class="section-label">Proyecto · 2026</span>
+        </header>
+
+        <div class="cover-body">
+          <div class="cover-main">
+            <p class="cover-kicker">CLI de análisis de repositorios</p>
+            <h1 class="cover-title">Explain<span>Hub</span></h1>
+            <div class="cover-rule" aria-hidden="true"></div>
+            <p class="cover-tagline">
+              Entiende cualquier repositorio<br />
+              <em>en minutos.</em>
+            </p>
+            <p class="cover-sub">
+              Análisis estático + IA local. Del árbol de archivos a un README que
+              se puede leer.
+            </p>
+          </div>
+
+          <aside class="spec" aria-label="Datos del proyecto">
+            <p class="spec-head">En números</p>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>Cobertura</dt>
+                <dd>19 lenguajes · 8 formatos</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Demo</dt>
+                <dd><b>0.34 s</b> · 91 tests</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Modelo</dt>
+                <dd>v2 · <b>84.1%</b> composite</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Privacidad</dt>
+                <dd>100% local · 0 / token</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <p class="hint">← → o espacio para navegar · F pantalla completa</p>
+
+        <footer class="chrome chrome-bottom">
+          <span class="foot-note">github.com/tadeolmd-ubu/ExplainHub</span>
+          <span class="pager">1 / 14</span>
+        </footer>
+      </section>
+
+      <!-- 2 · Problema -->
+      <section class="slide" data-title="Problema" aria-label="Problema" aria-hidden="true">
+        <header class="chrome">
+          <span class="brand"><span class="brand-mark"></span>ExplainHub</span>
+          <span class="section-label">Problema</span>
+        </header>
+
+        <div class="slide-body">
+          <p class="kicker">El costo de entrar a un repo ajeno</p>
+          <h2 class="title">Leer código no es <span class="accent">entenderlo.</span></h2>
+          <p class="lead">
+            Entrar a un repositorio ajeno cuesta horas. La documentación cuenta la
+            intención; la estructura real vive en imports, tablas y rutas.
+          </p>
+
+          <p class="problem-quote reveal" style="--d: 0">
+            El README dice qué quiere ser el proyecto.
+            <span class="accent">No dice cómo está construido.</span>
+          </p>
+
+          <div class="problem-grid">
+            <article class="problem reveal" style="--d: 1">
+              <p class="problem-label">Onboarding</p>
+              <h3>Onboarding lento</h3>
+              <p>
+                Cada repo nuevo reinicia la misma lectura manual: árbol, entry
+                points, dependencias, rutas.
+              </p>
+            </article>
+            <article class="problem reveal" style="--d: 2">
+              <p class="problem-label">Documentación</p>
+              <h3>Docs desactualizadas</h3>
+              <p>
+                Se escriben una vez y envejecen con cada merge. El README no sabe
+                qué cambió ayer.
+              </p>
+            </article>
+            <article class="problem reveal" style="--d: 3">
+              <p class="problem-label">Contexto</p>
+              <h3>Contexto disperso</h3>
+              <p>
+                La verdad está en imports, tablas y firmas. Reconstruirla a mano
+                no escala.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <footer class="chrome chrome-bottom">
+          <span class="foot-note">Análisis estático + IA local</span>
+          <span class="pager">2 / 14</span>
+        </footer>
+      </section>
+
+      <!-- 3 · Pipeline -->
+      <section class="slide" data-title="Pipeline" aria-label="Pipeline" aria-hidden="true">
+        <header class="chrome">
+          <span class="brand"><span class="brand-mark"></span>ExplainHub</span>
+          <span class="section-label">Solución · Pipeline</span>
+        </header>
+
+        <div class="slide-body pipeline-body">
+          <p class="kicker">La solución</p>
+          <h2 class="title">Cinco etapas, una sola pasada.</h2>
+
+          <div class="pipeline-wrap reveal" style="--d: 0">
+            <img
+              src="assets/architecture.svg"
+              alt="Pipeline: RepositoryCloner, StructureExtractor, CodeParser, TextGenerator y AiEnhancer; salida README.md y docs/*.md"
+            />
+          </div>
+
+          <div class="pipeline-caption reveal" style="--d: 1">
+            <p>
+              Las cuatro primeras etapas no usan modelo.<br />
+              La quinta es opcional y nunca toca la estructura.
+            </p>
+            <span class="badge">0.34 s sin modelo</span>
+          </div>
+        </div>
+
+        <footer class="chrome chrome-bottom">
+          <span class="foot-note">Repository → informe</span>
+          <span class="pager">3 / 14</span>
+        </footer>
+      </section>
+
+      <!-- 4 · Etapas -->
+      <section class="slide" data-title="Cada etapa" aria-label="Cómo funciona cada etapa" aria-hidden="true">
+        <header class="chrome">
+          <span class="brand"><span class="brand-mark"></span>ExplainHub</span>
+          <span class="section-label">Cómo funciona</span>
+        </header>
+
+        <div class="slide-body">
+          <p class="kicker">De archivos a hechos</p>
+          <h2 class="title">Cada etapa deja un artefacto.</h2>
+
+          <div class="stage-list">
+            <article class="stage-row reveal" style="--d: 0">
+              <h3>RepositoryCloner</h3>
+              <p>
+                Resuelve URL, ruta local o .zip; clona o descomprime en un
+                directorio temporal y devuelve el repo listo para leer.
+              </p>
+              <span class="artifact">repoPath</span>
+            </article>
+            <article class="stage-row reveal" style="--d: 1">
+              <h3>StructureExtractor</h3>
+              <p>
+                Construye el árbol, detecta el stack y los entry points; ignora
+                node_modules, .git y archivos que no aportan.
+              </p>
+              <span class="artifact">árbol + stack</span>
+            </article>
+            <article class="stage-row reveal" style="--d: 2">
+              <h3>CodeParser</h3>
+              <p>
+                Parsea archivo por archivo: imports, exports, funciones, clases,
+                rutas HTTP y esquema SQL. Hechos, no adivinanzas.
+              </p>
+              <span class="artifact">hechos AST</span>
+            </article>
+            <article class="stage-row reveal" style="--d: 3">
+              <h3>TextGenerator</h3>
+              <p>
+                Ordena los hechos en un informe legible, en texto plano o
+                Markdown, con tablas y módulos enlazados.
+              </p>
+              <span class="artifact">README + docs</span>
+            </article>
+            <article class="stage-row reveal" style="--d: 4">
+              <h3>AiEnhancer</h3>
+              <p>
+                Manda el Markdown a Ollama y pule la prosa sin cambiar tablas,
+                columnas ni nombres de archivo.
+              </p>
+              <span class="artifact">prosa opcional</span>
+            </article>
+          </div>
+        </div>
+
+        <footer class="chrome chrome-bottom">
+          <span class="foot-note">Salida: README.md + docs/*.md</span>
+          <span class="pager">4 / 14</span>
+        </footer>
+      </section>
+
+      <!-- 5 · Cobertura -->
+      <section class="slide" data-title="Cobertura" aria-label="Cobertura de lenguajes y formatos" aria-hidden="true">
+        <header class="chrome">
+          <span class="brand"><span class="brand-mark"></span>ExplainHub</span>
+          <span class="section-label">Cobertura</span>
+        </header>
+
+        <div class="slide-body">
+          <p class="kicker">Qué puede leer</p>
+          <h2 class="title">19 lenguajes. 8 formatos de proyecto.</h2>
+
+          <div class="coverage-grid">
+            <div class="coverage-stats reveal" style="--d: 0">
+              <div class="big-stat">
+                <span class="num">19</span>
+                <span class="label">Lenguajes</span>
+              </div>
+              <div class="big-stat">
+                <span class="num green">8</span>
+                <span class="label">Formatos de proyecto</span>
+              </div>
+              <p class="coverage-note">
+                Cuatro formatos de .NET (.sln, .csproj, .config, .xaml) y cuatro
+                de Cargo (Cargo.toml, Cargo.lock, rust-toolchain.toml,
+                <span class="nowrap">.cargo/config.toml</span>).
+              </p>
+            </div>
+
+            <dl class="parser-list reveal" style="--d: 1">
+              <div class="parser-row">
+                <dt>@babel/parser</dt>
+                <dd><b>JavaScript · TypeScript</b></dd>
+              </div>
+              <div class="parser-row">
+                <dt>web-tree-sitter</dt>
+                <dd>
+                  <b>C# · Rust · Java · Go · C · C++ · Ruby · PowerShell ·
+                  Kotlin · Dart · Shell · INI</b>
+                </dd>
+              </div>
+              <div class="parser-row">
+                <dt>php-parser</dt>
+                <dd><b>PHP</b></dd>
+              </div>
+              <div class="parser-row">
+                <dt>python3 ast</dt>
+                <dd><b>Python</b></dd>
+              </div>
+              <div class="parser-row">
+                <dt>node-sql-parser</dt>
+                <dd><b>SQL</b></dd>
+              </div>
+              <div class="parser-row">
+                <dt>fast-xml-parser</dt>
+                <dd><b>.NET:</b> .sln · .csproj · .config · .xaml</dd>
+              </div>
+              <div class="parser-row">
+                <dt>smol-toml</dt>
+                <dd>
+                  <b>Cargo:</b> Cargo.toml · Cargo.lock · rust-toolchain.toml ·
+                  .cargo/config.toml
+                </dd>
+              </div>
+              <div class="parser-row">
+                <dt>regex</dt>
+                <dd><b>HTML · CSS</b> (extractores, no AST)</dd>
+              </div>
+            </dl>
+          </div>
+
+          <p class="coverage-foot">
+            HTML y CSS usan extractores regex; el resto son parsers AST reales.
+            Cada familia tiene su herramienta, no una heurística de extensión.
+          </p>
+        </div>
+
+        <footer class="chrome chrome-bottom">
+          <span class="foot-note">Parsers dedicados por familia</span>
+          <span class="pager">5 / 14</span>
+        </footer>
+      </section>
+
+      <!-- 6 · Demo -->
+      <section class="slide" data-title="Demo" aria-label="Demo" aria-hidden="true">
+        <header class="chrome">
+          <span class="brand"><span class="brand-mark"></span>ExplainHub</span>
+          <span class="section-label">Demo</span>
+        </header>
+
+        <div class="slide-body">
+          <div class="demo-head">
+            <div>
+              <p class="kicker">Reproductible, sin modelo</p>
+              <h2 class="title">0.34 s. Sin llamada a la IA.</h2>
+            </div>
+            <div class="demo-stats">
+              <div class="demo-stat">
+                <b>91</b>
+                <span>Tests · 1.9 s</span>
+              </div>
+              <div class="demo-stat">
+                <b>2</b>
+                <span>Archivos escritos</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-grid">
+            <div class="term reveal" style="--d: 0">
+              <div class="term-head">
+                <span><span class="dot"></span>explain — zsh</span>
+                <span>fixture demo/fixture</span>
+              </div>
+              <pre class="term-body"><span class="p">$</span> explain
+<span class="dim">◇</span> Elige donde esta tu proyecto
+<span class="dim">│</span>  <span class="ok">●</span> Ruta en los archivos
+<span class="dim">◇</span> ¿En qué formato quieres el informe?
+<span class="dim">│</span>  <span class="ok">●</span> Markdown
+<span class="dim">◇</span> ¿En qué idioma quieres el informe?
+<span class="dim">│</span>  <span class="ok">●</span> Español
+<span class="dim">◇</span> Ingrese la ruta del proyecto
+<span class="dim">│</span>  demo/fixture
+<span class="dim">◇</span> Análisis completado
+<span class="out">Document generated: 2 files</span>
+
+<span class="p">$</span> ls README.md docs/
+<span class="out">README.md  docs/src.md</span></pre>
+              <div class="term-foot">Sin OLLAMA_MODEL · solo pipeline determinista</div>
+            </div>
+
+            <div class="diff reveal" style="--d: 1">
+              <div class="diff-panel">
+                <div class="diff-label">
+                  <span>Antes · TextGenerator</span>
+                  <span>tabla del módulo</span>
+                </div>
+                <div class="diff-body">
+                  <p><code># demo</code></p>
+                  <p><code>## Modules</code></p>
+                  <p><code>| Module | Files | Description |</code></p>
+                  <p><code>|--------|-------|-------------|</code></p>
+                  <p><code>| [src](docs/src.md) | 1 | JavaScript |</code></p>
+                  <p class="diff-caption">
+                    La estructura está; falta la explicación.
+                  </p>
+                </div>
+              </div>
+
+              <div class="diff-panel is-after">
+                <div class="diff-label">
+                  <span>Después · AiEnhancer</span>
+                  <span>misma estructura</span>
+                </div>
+                <div class="diff-body">
+                  <p>
+                    <span class="add">Demo project that exposes a tiny Node.js
+                    entry point and documents its single module.</span>
+                  </p>
+                  <p class="diff-row">
+                    <code>| [src](docs/src.md) | 1 | <span class="add">Application
+                    entry point and module wiring</span> |</code>
+                  </p>
+                  <p class="diff-caption">
+                    Extracto real. La tabla y el árbol no cambian; cambia la prosa.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="chrome chrome-bottom">
+          <span class="foot-note">Antes / después sobre un repo fixture</span>
+          <span class="pager">6 / 14</span>
+        </footer>
+      </section>
+
+      <!-- 7 · IA local -->
+      <section class="slide" data-title="IA local" aria-label="IA local" aria-hidden="true">
+        <header class="chrome">
+          <span class="brand"><span class="brand-mark"></span>ExplainHub</span>
+          <span class="section-label">IA local</span>
+        </header>
+
+        <div class="slide-body">
+          <p class="kicker">Privacidad por arquitectura</p>
+          <h2 class="title">El código no sale de la máquina.</h2>
+
+          <div class="ai-grid">
+            <div class="reveal" style="--d: 0">
+              <p class="mega">1:47</p>
+              <p class="mega-label">
+                Por documento ·<br />
+                medido hoy en esta laptop con el modelo v2
+              </p>
+
+              <dl class="fact-list">
+                <div class="fact">
+                  <dt>Privacidad</dt>
+                  <dd>
+                    Ollama en localhost. Repo, prompt y salida
+                    <span>no salen de la máquina.</span>
+                  </dd>
+                </div>
+                <div class="fact">
+                  <dt>Coste</dt>
+                  <dd>
+                    Sin precio por token. <span>El límite es el hardware, no una factura.</span>
+                  </dd>
+                </div>
+                <div class="fact">
+                  <dt>Control</dt>
+                  <dd>
+                    Modelo, contexto y adaptador <span>se eligen y se versionan acá.</span>
+                  </dd>
+                </div>
+              </dl>
+
+              <p class="ai-optional">
+                <span class="green">Opcional:</span> sin Ollama, el pipeline
+                determinista sigue entregando README.md + docs/*.md.
+              </p>
+            </div>
+
+            <div class="reveal" style="--d: 1">
+              <div class="boundary">
+                <p class="boundary-head">Límite de confianza</p>
+                <div class="node">
+                  ExplainHub <span>proceso local</span>
+                </div>
+                <div class="link">localhost:11434</div>
+                <div class="node is-accent">
+                  Ollama <span>llama3:8b + adapter</span>
+                </div>
+                <div class="boundary-out">
+                  Salida a un proveedor <b>0 llamadas</b>
+                </div>
+              </div>
+
+              <p class="ai-callout">
+                <b>La demo usa salidas pregeneradas.</b> La latencia es real y se
+                muestra; no se esconde detrás de un corte de video.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="chrome chrome-bottom">
+          <span class="foot-note">Sin coste por token · sin código fuera</span>
+          <span class="pager">7 / 14</span>
+        </footer>
+      </section>
+
+      <!-- 8 · Fine-tune -->
+      <section class="slide" data-title="Fine-tune" aria-label="Fine-tune" aria-hidden="true">
+        <header class="chrome">
+          <span class="brand"><span class="brand-mark"></span>ExplainHub</span>
+          <span class="section-label">Fine-tune</span>
+        </header>
+
+        <div class="slide-body">
+          <p class="kicker">Llama 3 8B Instruct · QLoRA 4-bit · Soup</p>
+          <h2 class="title">Enseñar formato, no inventar conocimiento.</h2>
+
+          <div class="ft-grid">
+            <div class="config reveal" style="--d: 0">
+              <div class="config-head">
+                <span>soup.v2.yaml</span>
+                <b>v2</b>
+              </div>
+              <dl class="config-body">
+                <dt>base</dt><dd>llama-3-8b-instruct</dd>
+                <dt>quant</dt><dd>4-bit QLoRA · Soup</dd>
+                <dt>lora</dt><dd>r=32 · alpha=64</dd>
+                <dt>lr</dt><dd>1.5e-4</dd>
+                <dt>epochs</dt><dd>5</dd>
+                <dt>rows</dt><dd>26</dd>
+                <dt>mask</dt><dd><em>train_on_responses_only</em></dd>
+              </dl>
+              <div class="config-foot">
+                Mismo dataset de 26 filas que v1; cambian capacidad y schedule.
+              </div>
+            </div>
+
+            <div class="contract reveal" style="--d: 1">
+              <h3>El contrato del prompt</h3>
+              <p>
+                El dataset no copia el prompt: lo importa del código de
+                producción.
+              </p>
+
+              <div class="flow">
+                <div class="flow-step is-key">
+                  <b><code>buildMdEnhancer(raw, "es")</code></b>
+                  <span>Prompt real de producción, con el Markdown crudo.</span>
+                </div>
+                <div class="flow-step">
+                  <b>26 filas</b>
+                  <span>Prompt + corrección humana semilla.</span>
+                </div>
+                <div class="flow-step">
+                  <b>adaptador LoRA</b>
+                  <span>Aplicado sobre llama3:8b, sin fusionar pesos.</span>
+                </div>
+                <div class="flow-step is-key">
+                  <b>misma función en inferencia</b>
+                  <span>Sin deriva entre entrenamiento y producción.</span>
+                </div>
+              </div>
+
+              <p class="ft-note">
+                dataset.json guarda promptSha256 y promptSourceSha256. Si cambia
+                el prompt, cambia el dataset.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="chrome chrome-bottom">
+          <span class="foot-note">Dataset versionado con el código</span>
+          <span class="pager">8 / 14</span>
+        </footer>
+      </section>
+
+      <!-- 9 · Resultados -->
+      <section class="slide results" data-title="Resultados" aria-label="Resultados" aria-hidden="true">
+        <header class="chrome">
+          <span class="brand"><span class="brand-mark"></span>ExplainHub</span>
+          <span class="section-label">Resultados</span>
+        </header>
+
+        <div class="slide-body">
+          <p class="kicker">10 documentos held-out · mismo prompt y decoding</p>
+          <h2 class="title">v2 mejora 3.6 puntos sobre v1.</h2>
+
+          <div class="results-chart reveal" style="--d: 0">
+            <img
+              src="assets/metrics.svg"
+              alt="Composite: base 81.4%, v1 80.5%, v2 84.1%. Fidelidad de contenido: base 32.0%, v1 37.6%, v2 40.6%."
+            />
+          </div>
+
+          <table class="metrics reveal" style="--d: 1">
+            <thead>
+              <tr>
+                <th>Métrica</th>
+                <th>Base</th>
+                <th>v1</th>
+                <th class="col-v2">v2</th>
+                <th>Δ v2−base</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Composite</td>
+                <td>81.4%</td>
+                <td>80.5%</td>
+                <td class="col-v2">84.1%</td>
+                <td class="delta">+2.7 pp</td>
+              </tr>
+              <tr>
+                <td>Fidelidad de contenido</td>
+                <td>32.0%</td>
+                <td>37.6%</td>
+                <td class="col-v2">40.6%</td>
+                <td class="delta">+8.6 pp</td>
+              </tr>
+              <tr>
+                <td>Filas de archivos</td>
+                <td>100%</td>
+                <td>90%</td>
+                <td class="col-v2">100%</td>
+                <td class="delta">0</td>
+              </tr>
+              <tr>
+                <td>Nombres inventados</td>
+                <td>0.0</td>
+                <td>0.2</td>
+                <td class="col-v2">0.0</td>
+                <td class="delta">0.0</td>
+              </tr>
+              <tr>
+                <td>Latencia</td>
+                <td>67.7 s</td>
+                <td>70.6 s</td>
+                <td class="col-v2">82.9 s</td>
+                <td class="delta">+15.2 s</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="results-foot">
+            <p>
+              Composite y fidelidad en %; latencia en segundos. Set:
+              Loteria-mexicana, temperature=0, seed=42, num_ctx=8192.
+            </p>
+            <p class="raw">
+              <b>Learning-TS (12 docs, sin correcciones):</b> preservación 86.7%
+              → 87.9%; descripción 58.3% → 83.3%; inventados 0 / 0.
+            </p>
+          </div>
+        </div>
+
+        <footer class="chrome chrome-bottom">
+          <span class="foot-note">v2 vs v1: +3.6 pp · v2 vs base: +2.7 pp</span>
+          <span class="pager">9 / 14</span>
+        </footer>
+      </section>
+
+      <!-- 10 · Límites -->
+      <section class="slide" data-title="Límites y decisiones" aria-label="Límites y decisiones" aria-hidden="true">
+        <header class="chrome">
+          <span class="brand"><span class="brand-mark"></span>ExplainHub</span>
+          <span class="section-label">Límites y decisiones</span>
+        </header>
+
+        <div class="slide-body">
+          <p class="kicker">Credibilidad antes que titular</p>
+          <h2 class="title">Lo que no voy a exagerar.</h2>
+
+          <div class="limits-grid">
+            <div class="reveal" style="--d: 0">
+              <p class="column-head is-red">Límites</p>
+              <ul class="limit-list">
+                <li>
+                  <b>Un repo held-out, 10 documentos</b>
+                  <span>El intervalo es ancho; no alcanza para una conclusión universal.</span>
+                </li>
+                <li>
+                  <b>Correcciones semilla</b>
+                  <span>No pasaron por una revisión humana completa.</span>
+                </li>
+                <li>
+                  <b>Decodificación no bit-idéntica</b>
+                  <span>Otra sesión puede mover una métrica de borde.</span>
+                </li>
+                <li>
+                  <b>v2 es más lento</b>
+                  <span>82.9 s vs 67.7 s en el mismo set de 10 documentos.</span>
+                </li>
+                <li>
+                  <b>v2 pierde en 3 documentos cortos</b>
+                  <span>AppLoteria, data y src: la copia literal de la base es difícil de superar.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="reveal" style="--d: 1">
+              <p class="column-head is-green">Decisiones</p>
+              <ul class="limit-list">
+                <li>
+                  <b>Split por repositorio</b>
+                  <span>Nunca por filas: los documentos del mismo repo no se cruzan.</span>
+                </li>
+                <li>
+                  <b>Mismo prompt en train e inferencia</b>
+                  <span>Importado del código, no copiado a mano.</span>
+                </li>
+                <li>
+                  <b>Decodificación fija</b>
+                  <span>temperature=0, seed=42, num_ctx=8192.</span>
+                </li>
+                <li>
+                  <b>La IA es opcional</b>
+                  <span>Sin Ollama, el pipeline determinista entrega el informe.</span>
+                </li>
+                <li>
+                  <b>Publicar el set completo</b>
+                  <span>Incluidos los fallos y la latencia; no solo el promedio.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="limits-quote">
+            La credibilidad está en el set completo, <b>no en el titular.</b>
+          </p>
+        </div>
+
+        <footer class="chrome chrome-bottom">
+          <span class="foot-note">Un resultado honesto se puede defender</span>
+          <span class="pager">10 / 14</span>
+        </footer>
+      </section>
+
+      <!-- 11 · Roadmap y cierre -->
+      <section class="slide" data-title="Roadmap y cierre" aria-label="Roadmap y cierre" aria-hidden="true">
+        <header class="chrome">
+          <span class="brand"><span class="brand-mark"></span>ExplainHub</span>
+          <span class="section-label">Roadmap / Cierre</span>
+        </header>
+
+        <div class="slide-body">
+          <p class="kicker">Lo que sigue</p>
+          <h2 class="title">Lo siguiente, en orden.</h2>
+
+          <div class="roadmap-grid">
+            <ul class="roadmap-list reveal" style="--d: 0">
+              <li>
+                <b>API estable y UI web (futuro)</b>
+                <span>El CLI ya cubre el flujo; falta una superficie para equipos.</span>
+              </li>
+              <li>
+                <b>Salida no destructiva</b>
+                <span>Nunca pisar un README existente sin confirmación.</span>
+              </li>
+              <li>
+                <b>Progreso y streaming</b>
+                <span>La latencia local necesita feedback visible.</span>
+              </li>
+              <li>
+                <b>Más repos de evaluación</b>
+                <span>Un held-out no alcanza: faltan dominios y tamaños.</span>
+              </li>
+              <li>
+                <b>Revisión humana</b>
+                <span>Correcciones revisadas, no semillas, para medir de verdad.</span>
+              </li>
+            </ul>
+
+            <aside class="roadmap-aside reveal" style="--d: 1">
+              <span class="mark" aria-hidden="true"></span>
+              <p>El objetivo no es reemplazar al que lee. Es darle el mapa.</p>
+              <p>La IA pule la prosa; la estructura sale del código.</p>
+            </aside>
+          </div>
+
+          <div class="closing">
+            <h3>Gracias.</h3>
+            <div>
+              <span class="repo">github.com/tadeolmd-ubu/ExplainHub</span>
+              <small>Preguntas · apéndice a continuación</small>
+            </div>
+          </div>
+        </div>
+
+        <footer class="chrome chrome-bottom">
+          <span class="foot-note">ExplainHub · entiende cualquier repositorio en minutos</span>
+          <span class="pager">11 / 14</span>
+        </footer>
+      </section>
+
+      <!-- 12 · Apéndice: seguridad -->
+      <section class="slide" data-title="Apéndice: seguridad" aria-label="Apéndice: seguridad" aria-hidden="true">
+        <header class="chrome">
+          <span class="brand"><span class="brand-mark"></span>ExplainHub</span>
+          <span class="section-label">Apéndice · Seguridad</span>
+        </header>
+
+        <div class="slide-body">
+          <p class="kicker">Apéndice</p>
+          <h2 class="title">Los bordes también se prueban.</h2>
+
+          <div class="security-grid">
+            <article class="security-card reveal" style="--d: 0">
+              <p class="card-label">Rutas</p>
+              <h3>Rutas sensibles</h3>
+              <p>
+                <code>validatePath</code> rechaza directorios de sistema en Linux,
+                Windows y macOS, y resuelve <code>~</code> antes de comparar.
+              </p>
+            </article>
+            <article class="security-card reveal" style="--d: 1">
+              <p class="card-label">Tamaño</p>
+              <h3>Límites antes de parsear</h3>
+              <p>
+                5.000 archivos · 100 MB totales. Los symlinks se ignoran. Si no
+                pasa, no se analiza.
+              </p>
+            </article>
+            <article class="security-card reveal" style="--d: 2">
+              <p class="card-label">Archivos</p>
+              <h3>zip-slip y zip-bomb</h3>
+              <p>
+                Una entrada no puede escribir fuera del destino ni expandirse sin
+                límite. Hay tests para ambos ataques.
+              </p>
+            </article>
+          </div>
+
+          <p class="security-note">
+            <b>La seguridad no es una promesa del README:</b> es una suite que
+            falla si el borde se abre.
+          </p>
+
+          <div class="term security-suite reveal" style="--d: 3">
+            <div class="term-head">
+              <span><span class="dot"></span>security.test.js · zip-flow.test.js</span>
+              <span>extracto</span>
+            </div>
+            <pre class="term-body"><span class="p">$</span> node --test test/security.test.js test/zip-flow.test.js
+<span class="ok">✔</span> validatePath - sensitive path returns safe:false
+<span class="ok">✔</span> validateRepositorySize - skips symlinks
+<span class="ok">✔</span> extractZip should not extract entries outside the destination (zip-slip)
+<span class="ok">✔</span> extractZip should reject oversized uncompressed content (zip-bomb)</pre>
+          </div>
+        </div>
+
+        <footer class="chrome chrome-bottom">
+          <span class="foot-note">Validación antes de clonar, extraer y parsear</span>
+          <span class="pager">12 / 14</span>
+        </footer>
+      </section>
+
+      <!-- 13 · Apéndice: reproducir -->
+      <section class="slide" data-title="Apéndice: reproducir" aria-label="Apéndice: reproducir" aria-hidden="true">
+        <header class="chrome">
+          <span class="brand"><span class="brand-mark"></span>ExplainHub</span>
+          <span class="section-label">Apéndice · Reproducir</span>
+        </header>
+
+        <div class="slide-body">
+          <p class="kicker">Apéndice</p>
+          <h2 class="title">Se puede correr ahora.</h2>
+
+          <div class="repro-grid">
+            <div class="repro-stats reveal" style="--d: 0">
+              <div class="repro-stat">
+                <b>91</b>
+                <span>Tests</span>
+              </div>
+              <div class="repro-stat">
+                <b>1.9 s</b>
+                <span>Suite completa</span>
+              </div>
+              <div class="repro-stat">
+                <b>0.34 s</b>
+                <span>Demo determinista</span>
+              </div>
+              <p class="repro-note">
+                Suite con <code>node --test</code>. Los tests que necesitan Ollama
+                se saltan si no hay modelo configurado.
+              </p>
+            </div>
+
+            <div class="term reveal" style="--d: 1">
+              <div class="term-head">
+                <span><span class="dot"></span>reproducir — zsh</span>
+                <span>sin pasos ocultos</span>
+              </div>
+              <pre class="term-body"><span class="p">$</span> git clone https://github.com/tadeolmd-ubu/ExplainHub.git
+<span class="p">$</span> cd ExplainHub
+<span class="p">$</span> npm install
+<span class="p">$</span> npm link
+
+<span class="p">$</span> node --test test/*.test.js
+<span class="ok">✔ 91 tests</span>
+<span class="dim">ℹ duration_ms 1900</span>
+
+<span class="p">$</span> explain
+<span class="dim"># URL · ruta local · .zip → txt o md → es / en</span></pre>
+              <div class="term-foot">Salida: README.md + docs/*.md</div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="chrome chrome-bottom">
+          <span class="foot-note">Node · sin build step · sin servicios para la suite</span>
+          <span class="pager">13 / 14</span>
+        </footer>
+      </section>
+
+      <!-- 14 · Apéndice: preguntas -->
+      <section class="slide" data-title="Apéndice: preguntas" aria-label="Apéndice: preguntas" aria-hidden="true">
+        <header class="chrome">
+          <span class="brand"><span class="brand-mark"></span>ExplainHub</span>
+          <span class="section-label">Apéndice · Preguntas</span>
+        </header>
+
+        <div class="slide-body">
+          <p class="kicker">Apéndice</p>
+          <h2 class="title">Preguntas probables.</h2>
+
+          <dl class="qa-list">
+            <div class="qa-row reveal" style="--d: 0">
+              <dt>¿La IA inventa archivos?</dt>
+              <dd>
+                En v2, 0.0 nombres inventados en 10 documentos. Aun así, la salida
+                pasa por postProcess y se compara contra la tabla original.
+              </dd>
+            </div>
+            <div class="qa-row reveal" style="--d: 1">
+              <dt>¿Por qué no una API en la nube?</dt>
+              <dd>
+                Privacidad, coste por token y control del adaptador. Ollama local
+                gana en las tres.
+              </dd>
+            </div>
+            <div class="qa-row reveal" style="--d: 2">
+              <dt>¿Por qué solo 26 filas?</dt>
+              <dd>
+                Alcanzan para estilo y estructura; no para conocimiento. Por eso
+                las mejoras son de puntos, no de decenas.
+              </dd>
+            </div>
+            <div class="qa-row reveal" style="--d: 3">
+              <dt>¿Funciona sin Ollama?</dt>
+              <dd>
+                Sí. El pipeline determinista genera el informe completo; la IA solo
+                pule la prosa.
+              </dd>
+            </div>
+            <div class="qa-row reveal" style="--d: 4">
+              <dt>¿Qué falta para creerle más?</dt>
+              <dd>
+                Más repositorios held-out y correcciones con revisión humana. Está
+                en el roadmap.
+              </dd>
+            </div>
+          </dl>
+
+          <p class="qa-foot">
+            Cifras en training/results/ · set, scripts y fallos dentro del repo.
+          </p>
+        </div>
+
+        <footer class="chrome chrome-bottom">
+          <span class="foot-note">Notas del orador y plan B en presentation/notes.md</span>
+          <span class="pager">14 / 14</span>
+        </footer>
+      </section>
+    </main>
+
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+    <script src="deck.js"></script>
+  </body>
+</html>
