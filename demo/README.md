@@ -219,7 +219,8 @@ Con el mismo prompt de producción y decodificación fija: `temperature=0`,
 `seed=42`, `num_ctx=8192`, `num_predict=4096`. Se midieron encabezados,
 secciones, filas de tablas, nombres de archivo, exports, descripción y
 fidelidad de contenido. En el held-out de 10 documentos, v2 obtuvo 84.1% de
-composite frente a 81.4% de `llama3:8b`: +2.7 puntos porcentuales.
+composite frente a 80.5% de `explainhub-docs` (+3.6 pp) y 81.4% de
+`llama3:8b` (+2.7 pp).
 
 ### 12. ¿Qué falta?
 
@@ -297,7 +298,8 @@ Mostrar: `src/modules/` en el editor o `docs/analyzer.md`.
 ### 4:30–5:30 — Fine-tune y evaluación
 
 Decir: “Para la prosa entrenamos un adaptador QLoRA sobre Llama 3 8B. En 10
-documentos held-out, v2 pasó de 81.4% a 84.1% de composite. No es magia: mejora
+documentos held-out, v2 obtuvo 84.1% frente a 80.5% de v1 (+3.6 pp) y 81.4% de
+la base (+2.7 pp). No es magia: mejora
 el formato y la descripción, y todavía falla en documentos muy cortos”.
 
 Mostrar: `demo/sample/raw-readme.md` y `demo/sample/enhanced-v2.md`, o
