@@ -101,6 +101,9 @@ Non-interactive mode:
 
 ```bash
 explain --path /ruta/al/proyecto --format md --lang es --no-ai
+
+# README + primeros 2 módulos con IA; el resto determinista
+explain --path /ruta/al/repo --format md --lang es --ai-limit 2
 ```
 
 ### 2. Run tests

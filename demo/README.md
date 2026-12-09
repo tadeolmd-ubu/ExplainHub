@@ -78,6 +78,8 @@ de documentos ocurre dentro de `/tmp/explainhub-demo`, nunca en el repositorio.
 
 ## Demo B: una sola mejora con IA (opcional, ~1 min 47 s)
 
+Para acotar una demo de IA sin procesar todos los módulos, usa `--ai-limit N`: se mejora el README y los primeros N módulos; el resto se genera de forma determinista.
+
 Solo si alguien pregunta por la IA en vivo y hay tiempo. Es una única llamada,
 no el pipeline completo. En esta laptop tarda alrededor de 1 minuto 47 segundos;
 puede tardar más si la GPU está ocupada.
