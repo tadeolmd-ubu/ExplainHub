@@ -1,0 +1,56 @@
+<svg xmlns="http&#58;//www.w3.org/2000/svg" viewBox="0 0 1200 260" role="img" aria-labelledby="metrics-title metrics-desc">
+  <title id="metrics-title">Resultados del fine-tune: composite y fidelidad de contenido</title>
+  <desc id="metrics-desc">Composite: base 81.4%, v1 80.5%, v2 84.1%. Fidelidad de contenido: base 32.0%, v1 37.6%, v2 40.6%. v2 mejora 2.7 puntos sobre la base en composite y 8.6 puntos en fidelidad.</desc>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <!-- headers -->
+    <text x="0" y="14" fill="#9A9A9A" font-size="9.4" letter-spacing="1.7">COMPOSITE · 10 DOCS</text>
+    <text x="560" y="14" text-anchor="end" fill="#7BD88F" font-size="13">v2 +2.7 pp</text>
+
+    <text x="630" y="14" fill="#9A9A9A" font-size="9.4" letter-spacing="1.7">FIDELIDAD DE CONTENIDO</text>
+    <text x="1200" y="14" text-anchor="end" fill="#7BD88F" font-size="13">v2 +8.6 pp</text>
+
+    <!-- divider -->
+    <line x1="594" y1="0" x2="594" y2="222" stroke="#202024"/>
+
+    <!-- left labels -->
+    <text x="0" y="78" fill="#9A9A9A" font-size="12.4">Base</text>
+    <text x="0" y="130" fill="#9A9A9A" font-size="12.4">v1</text>
+    <text x="0" y="182" fill="#F5C518" font-size="12.4">v2</text>
+
+    <!-- left bars: scale 75..86, x = 84 + (v-75)/11*360 -->
+    <rect x="84" y="64" width="209.5" height="18" fill="#3B3B40"/>
+    <rect x="84" y="116" width="180" height="18" fill="#5C5C63"/>
+    <rect x="84" y="168" width="297.8" height="18" fill="#F5C518"/>
+
+    <text x="303.5" y="78" fill="#F2F2F2" font-size="14.2">81.4%</text>
+    <text x="274" y="130" fill="#F2F2F2" font-size="14.2">80.5%</text>
+    <text x="391.8" y="182" fill="#F5C518" font-size="14.2" font-weight="600">84.1%</text>
+
+    <!-- left axis -->
+    <line x1="84" y1="208" x2="444" y2="208" stroke="#2A2A2E"/>
+    <text x="84" y="224" fill="#6F6F76" font-size="8.6">75</text>
+    <text x="444" y="224" text-anchor="middle" fill="#6F6F76" font-size="8.6">86</text>
+    <text x="560" y="224" text-anchor="end" fill="#6F6F76" font-size="8.4" letter-spacing="0.6">eje 75–86%</text>
+
+    <!-- right labels -->
+    <text x="630" y="78" fill="#9A9A9A" font-size="12.4">Base</text>
+    <text x="630" y="130" fill="#9A9A9A" font-size="12.4">v1</text>
+    <text x="630" y="182" fill="#F5C518" font-size="12.4">v2</text>
+
+    <!-- right bars: scale 0..50, x = 718 + v/50*360 -->
+    <rect x="718" y="64" width="230.4" height="18" fill="#3B3B40"/>
+    <rect x="718" y="116" width="270.7" height="18" fill="#5C5C63"/>
+    <rect x="718" y="168" width="292.3" height="18" fill="#F5C518"/>
+
+    <text x="958.4" y="78" fill="#F2F2F2" font-size="14.2">32.0%</text>
+    <text x="998.7" y="130" fill="#F2F2F2" font-size="14.2">37.6%</text>
+    <text x="1020.3" y="182" fill="#F5C518" font-size="14.2" font-weight="600">40.6%</text>
+
+    <!-- right axis -->
+    <line x1="718" y1="208" x2="1078" y2="208" stroke="#2A2A2E"/>
+    <text x="718" y="224" fill="#6F6F76" font-size="8.6">0</text>
+    <text x="1078" y="224" text-anchor="middle" fill="#6F6F76" font-size="8.6">50</text>
+    <text x="1200" y="224" text-anchor="end" fill="#6F6F76" font-size="8.4" letter-spacing="0.6">eje 0–50%</text>
+  </g>
+</svg>
