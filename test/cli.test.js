@@ -25,4 +25,10 @@ test("CLI help and non-interactive analysis", (t) => {
   ], { encoding: "utf8", env: { ...process.env, OLLAMA_MODEL: "should-not-be-used" } });
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /PROJECT OVERVIEW|Análisis completado/);
+
+  const spaced = spawnSync(process.execPath, [
+    cli, "--path", ` ${fixture} `, "--format", "txt", "--lang", "es", "--no-ai",
+  ], { encoding: "utf8", env: { ...process.env, OLLAMA_MODEL: "should-not-be-used" } });
+  assert.equal(spaced.status, 0, spaced.stderr);
+  assert.match(spaced.stdout, /PROJECT OVERVIEW|Análisis completado/);
 });

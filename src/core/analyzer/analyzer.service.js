@@ -14,6 +14,7 @@ import { config } from "../../config/env.js";
 
 export class AnalyzerService {
   async analyze(input, format = "txt", language = "en") {
+    input = input.trim();
     let projectPath = input;
     const cloner = new RepositoryCloner();
     let result = null;
