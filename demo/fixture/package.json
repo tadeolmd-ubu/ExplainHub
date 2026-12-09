@@ -1,0 +1,18 @@
+{
+  "name": "task-board",
+  "version": "1.4.0",
+  "description": "API mínima de tareas usada como fixture para la demo de ExplainHub.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "author": "Equipo Demo",
+  "license": "MIT"
+}
