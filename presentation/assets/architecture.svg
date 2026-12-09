@@ -1,0 +1,91 @@
+<svg xmlns="http&#58;//www.w3.org/2000/svg" viewBox="0 0 1200 330" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Pipeline de ExplainHub en cinco etapas</title>
+  <desc id="arch-desc">RepositoryCloner, StructureExtractor, CodeParser, TextGenerator y AiEnhancer. Las cuatro primeras etapas son deterministas; la quinta usa Ollama y es opcional.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#6E6E75"/>
+    </marker>
+  </defs>
+
+  <!-- stage boxes -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <!-- 1 -->
+    <rect x="42" y="50" width="204" height="126" fill="#141416" stroke="#2A2A2E"/>
+    <rect x="58" y="66" width="16" height="2" fill="#3C3C42"/>
+    <text x="58" y="94" fill="#F2F2F2" font-size="15.6" font-weight="600" letter-spacing="-0.2">RepositoryCloner</text>
+    <line x1="58" y1="104" x2="230" y2="104" stroke="#202024"/>
+    <text x="58" y="126" fill="#9A9A9A" font-size="12.6" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">URL · ruta local · .zip</text>
+    <text x="58" y="145" fill="#9A9A9A" font-size="12.6" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">clona o descomprime</text>
+    <text x="58" y="164" fill="#6F6F76" font-size="8.2" letter-spacing="1.5">REPOSITORIO</text>
+
+    <!-- 2 -->
+    <rect x="270" y="50" width="204" height="126" fill="#141416" stroke="#2A2A2E"/>
+    <rect x="286" y="66" width="16" height="2" fill="#3C3C42"/>
+    <text x="286" y="94" fill="#F2F2F2" font-size="15.6" font-weight="600" letter-spacing="-0.2">StructureExtractor</text>
+    <line x1="286" y1="104" x2="458" y2="104" stroke="#202024"/>
+    <text x="286" y="126" fill="#9A9A9A" font-size="12.6" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">árbol de archivos</text>
+    <text x="286" y="145" fill="#9A9A9A" font-size="12.6" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">stack · entry points</text>
+    <text x="286" y="164" fill="#6F6F76" font-size="8.2" letter-spacing="1.5">ESTRUCTURA</text>
+
+    <!-- 3 -->
+    <rect x="498" y="50" width="204" height="126" fill="#141416" stroke="#2A2A2E"/>
+    <rect x="514" y="66" width="16" height="2" fill="#3C3C42"/>
+    <text x="514" y="94" fill="#F2F2F2" font-size="15.6" font-weight="600" letter-spacing="-0.2">CodeParser</text>
+    <line x1="514" y1="104" x2="686" y2="104" stroke="#202024"/>
+    <text x="514" y="126" fill="#9A9A9A" font-size="12.6" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">imports · exports · rutas</text>
+    <text x="514" y="145" fill="#9A9A9A" font-size="12.6" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">clases · tablas SQL</text>
+    <text x="514" y="164" fill="#6F6F76" font-size="8.2" letter-spacing="1.5">AST + HECHOS</text>
+
+    <!-- 4 -->
+    <rect x="726" y="50" width="204" height="126" fill="#141416" stroke="#2A2A2E"/>
+    <rect x="742" y="66" width="16" height="2" fill="#3C3C42"/>
+    <text x="742" y="94" fill="#F2F2F2" font-size="15.6" font-weight="600" letter-spacing="-0.2">TextGenerator</text>
+    <line x1="742" y1="104" x2="914" y2="104" stroke="#202024"/>
+    <text x="742" y="126" fill="#9A9A9A" font-size="12.6" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">informe legible</text>
+    <text x="742" y="145" fill="#9A9A9A" font-size="12.6" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">txt o Markdown</text>
+    <text x="742" y="164" fill="#6F6F76" font-size="8.2" letter-spacing="1.5">TEXTO</text>
+
+    <!-- 5 -->
+    <rect x="954" y="50" width="204" height="126" fill="#1A180F" stroke="#4A4223"/>
+    <rect x="970" y="66" width="16" height="2" fill="#F5C518"/>
+    <text x="970" y="94" fill="#F5C518" font-size="15.6" font-weight="600" letter-spacing="-0.2">AiEnhancer</text>
+    <line x1="970" y1="104" x2="1142" y2="104" stroke="#3A3420"/>
+    <text x="970" y="126" fill="#C9C2A7" font-size="12.6" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">Ollama local</text>
+    <text x="970" y="145" fill="#C9C2A7" font-size="12.6" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">pule la prosa</text>
+    <text x="970" y="164" fill="#A99B5F" font-size="8.2" letter-spacing="1.5">OPCIONAL</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#6E6E75" stroke-width="1" marker-end="url(#arrow)">
+    <line x1="247" y1="113" x2="263" y2="113"/>
+    <line x1="475" y1="113" x2="491" y2="113"/>
+    <line x1="703" y1="113" x2="719" y2="113"/>
+    <line x1="931" y1="113" x2="947" y2="113"/>
+  </g>
+
+  <!-- deterministic bracket -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <line x1="42" y1="206" x2="930" y2="206" stroke="#2A2A2E"/>
+    <line x1="42" y1="206" x2="42" y2="212" stroke="#2A2A2E"/>
+    <line x1="930" y1="206" x2="930" y2="212" stroke="#2A2A2E"/>
+    <text x="486" y="226" text-anchor="middle" fill="#7D7D84" font-size="8.8" letter-spacing="1.7">ANÁLISIS DETERMINISTA · SIN MODELO</text>
+
+    <line x1="954" y1="206" x2="1158" y2="206" stroke="#4A4223"/>
+    <line x1="954" y1="206" x2="954" y2="212" stroke="#4A4223"/>
+    <line x1="1158" y1="206" x2="1158" y2="212" stroke="#4A4223"/>
+    <text x="1056" y="226" text-anchor="middle" fill="#B7A55C" font-size="8.8" letter-spacing="1.7">IA LOCAL · OPCIONAL</text>
+  </g>
+
+  <!-- output -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <rect x="42" y="252" width="1116" height="44" fill="#101012" stroke="#2A2A2E"/>
+    <text x="58" y="279" fill="#7D7D84" font-size="8.4" letter-spacing="1.6">SALIDA</text>
+    <text x="128" y="279" fill="#F5C518" font-size="13.4">README.md</text>
+    <text x="230" y="279" fill="#6F6F76" font-size="13.4">+</text>
+    <text x="252" y="279" fill="#F2F2F2" font-size="13.4">docs/*.md</text>
+    <text x="370" y="279" fill="#6F6F76" font-size="13.4">+</text>
+    <text x="392" y="279" fill="#9A9A9A" font-size="13.4">consola</text>
+    <text x="1142" y="279" text-anchor="end" fill="#7BD88F" font-size="8.8" letter-spacing="1.5">ARCHIVOS EN DISCO</text>
+  </g>
+</svg>
