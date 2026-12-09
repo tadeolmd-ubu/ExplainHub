@@ -46,11 +46,15 @@ export class RepositoryCloner {
 
     await fs.mkdir(tempPath, { recursive: true });
 
+    let cloneTimeout;
     try {
       await Promise.race([
         this.git.clone(sanitizedRepositoryUrl, repoPath, ["--depth", "1"]),
         new Promise((_, reject) =>
-          setTimeout(() => reject(new Error("Clone timeout: excedió 60 segundos")), 60000),
+          (cloneTimeout = setTimeout(
+            () => reject(new Error("Clone timeout: excedió 60 segundos")),
+            60000,
+          )),
         ),
       ]);
     } catch (error) {
@@ -58,6 +62,8 @@ export class RepositoryCloner {
       throw new Error(
         `No se pudo clonar el repositorio "${sanitizedRepositoryUrl}": ${error.message}`,
       );
+    } finally {
+      clearTimeout(cloneTimeout);
     }
 
     const result = {
