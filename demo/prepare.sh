@@ -54,7 +54,7 @@ elif [[ -d "$DEST" ]]; then
   rmdir -- "$DEST"
 fi
 
-echo "Origen:  $FIXTURE"
+echo "Origen:  ${FIXTURE#"$ROOT_DIR/"}"
 echo "Destino: $DEST"
 echo "IA:      desactivada (OLLAMA_MODEL=)"
 echo

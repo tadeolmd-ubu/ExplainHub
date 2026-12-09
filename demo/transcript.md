@@ -4,7 +4,7 @@ Captura real de la demo; la IA está desactivada y la duración puede variar uno
 
 ```text
 $ bash demo/prepare.sh
-Origen:  /tmp/opencode/eh-kit/demo/fixture
+Origen:  demo/fixture
 Destino: /tmp/explainhub-demo
 IA:      desactivada (OLLAMA_MODEL=)
 
