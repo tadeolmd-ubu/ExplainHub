@@ -5,10 +5,10 @@
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
     <!-- headers -->
     <text x="0" y="14" fill="#9A9A9A" font-size="9.4" letter-spacing="1.7">COMPOSITE · 10 DOCS</text>
-    <text x="560" y="14" text-anchor="end" fill="#7BD88F" font-size="13">v2 +2.7 pp</text>
+    <text x="560" y="14" text-anchor="end" fill="#7BD88F" font-size="13">v2 vs base +2.7 pp</text>
 
     <text x="630" y="14" fill="#9A9A9A" font-size="9.4" letter-spacing="1.7">FIDELIDAD DE CONTENIDO</text>
-    <text x="1200" y="14" text-anchor="end" fill="#7BD88F" font-size="13">v2 +8.6 pp</text>
+    <text x="1200" y="14" text-anchor="end" fill="#7BD88F" font-size="13">v2 vs base +8.6 pp</text>
 
     <!-- divider -->
     <line x1="594" y1="0" x2="594" y2="222" stroke="#202024"/>

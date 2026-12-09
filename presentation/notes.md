@@ -160,13 +160,13 @@ Transición: “Todo eso se ve mejor corriéndolo.”
 
 - Terminal abierta, fuente grande (16–18 px), scrollback limpio.
 - `OLLAMA_MODEL` **sin definir** para que la demo sea determinista y rápida.
-- Repo fixture `example-demo` disponible.
+- Repo fixture `demo/fixture` disponible.
 - Tener esta slide como respaldo: si la terminal falla, seguí con ella.
 
 ### Guion en vivo
 
 1. Ejecutá `explain`.
-2. Elegí “Ruta en los archivos” → `fixtures/example-demo`.
+2. Elegí “Ruta en los archivos” → `demo/fixture`.
 3. Formato Markdown; idioma Español.
 4. Mostrá `Document generated: 2 files`.
 5. Abrí `README.md` y `docs/src.md`.
@@ -252,7 +252,7 @@ Decir:
 - “Set: 10 documentos held-out de Loteria-mexicana, temperature=0, seed=42,
   num_ctx=8192.”
 - “Composite: base **81.4%**, v1 **80.5%**, v2 **84.1%**.”
-- “v2 vs v1: **+3.6 pp**. v2 vs base: **+2.7 pp**.”
+- “El titular es v2 vs v1: **+3.6 pp**. Contra la base, **+2.7 pp**.”
 - “Fidelidad de contenido: 32.0% → 37.6% → 40.6%.”
 - “Nombres inventados: 0.0 en v2. Filas de archivo conservadas: 100%.”
 - “El costo: v2 tarda **82.9 s** vs **67.7 s** de la base.”
@@ -316,8 +316,8 @@ No decir:
 ## Apéndice 12 · Seguridad — solo si preguntan (30 s)
 
 - `validatePath` rechaza rutas sensibles de Linux, Windows y macOS; resuelve `~`.
-- Límites antes de parsear: **5.000 archivos**, **5 MB por archivo**, **100 MB
-  totales**.
+- Límites antes de parsear: **5.000 archivos** y **100 MB totales**. Los
+  symlinks se ignoran.
 - Tests propios de **zip-slip** y **zip-bomb**.
 - Frase: “La seguridad no es una promesa del README; es una suite que falla si
   el borde se abre.”

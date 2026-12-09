@@ -217,6 +217,10 @@ body {
   font-family: var(--mono);
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .small {
   font-size: 12px;
   line-height: 1.45;

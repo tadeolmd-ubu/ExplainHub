@@ -234,8 +234,9 @@
                 <span class="label">Formatos de proyecto</span>
               </div>
               <p class="coverage-note">
-                Contando C y C++ por separado. Los 8 formatos son
-                <b>.NET</b> y <b>Cargo</b>.
+                Cuatro formatos de .NET (.sln, .csproj, .config, .xaml) y cuatro
+                de Cargo (Cargo.toml, Cargo.lock, rust-toolchain.toml,
+                <span class="nowrap">.cargo/config.toml</span>).
               </p>
             </div>
 
@@ -322,7 +323,7 @@
             <div class="term reveal" style="--d: 0">
               <div class="term-head">
                 <span><span class="dot"></span>explain — zsh</span>
-                <span>fixture example-demo</span>
+                <span>fixture demo/fixture</span>
               </div>
               <pre class="term-body"><span class="p">$</span> explain
 <span class="dim">◇</span> Elige donde esta tu proyecto
@@ -332,7 +333,7 @@
 <span class="dim">◇</span> ¿En qué idioma quieres el informe?
 <span class="dim">│</span>  <span class="ok">●</span> Español
 <span class="dim">◇</span> Ingrese la ruta del proyecto
-<span class="dim">│</span>  fixtures/example-demo
+<span class="dim">│</span>  demo/fixture
 <span class="dim">◇</span> Análisis completado
 <span class="out">Document generated: 2 files</span>
 
@@ -403,8 +404,8 @@
             <div class="reveal" style="--d: 0">
               <p class="mega">1:47</p>
               <p class="mega-label">
-                Por documento en esta laptop ·<br />
-                medido hoy, con num_ctx 8192
+                Por documento ·<br />
+                medido hoy en esta laptop con el modelo v2
               </p>
 
               <dl class="fact-list">
@@ -544,7 +545,7 @@
 
         <div class="slide-body">
           <p class="kicker">10 documentos held-out · mismo prompt y decoding</p>
-          <h2 class="title">v2 gana 2.7 puntos. No es magia.</h2>
+          <h2 class="title">v2 mejora 3.6 puntos sobre v1.</h2>
 
           <div class="results-chart reveal" style="--d: 0">
             <img
@@ -777,8 +778,8 @@
               <p class="card-label">Tamaño</p>
               <h3>Límites antes de parsear</h3>
               <p>
-                5.000 archivos · 5 MB por archivo · 100 MB totales. Si no pasa,
-                no se analiza.
+                5.000 archivos · 100 MB totales. Los symlinks se ignoran. Si no
+                pasa, no se analiza.
               </p>
             </article>
             <article class="security-card reveal" style="--d: 2">
