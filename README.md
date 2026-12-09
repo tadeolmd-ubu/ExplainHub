@@ -105,6 +105,18 @@ node --test
 
 Runs all tests in `test/` using Node's built-in test runner (`node:test`). The suite tests parsers, security, and the Markdown flow; it does not call Ollama and runs without an Ollama server.
 
+**Test files:**
+| File | Coverage |
+|------|----------|
+| `test/security.test.js` | Security: `validatePath` and `validateRepositorySize` |
+| `test/cloner.test.js` | Cloner: URL validation, repository name extraction, source detection |
+| `test/ai-enhancer.test.js` | AiEnhancer: `postProcess` formatting, fallbacks, deduplication |
+| `test/kt-parser.test.js` | Kotlin parser: imports, classes, functions, exports |
+| `test/dart-parser.test.js` | Dart parser: imports, classes, mixins, enums, extensions, functions, exports |
+| `test/sh-parser.test.js` | Bash parser: imports, functions, exports, curl/wget routes |
+| `test/md-flow.test.js` | Markdown flow: README sections, modules structure, no-package.json fallback |
+| `test/zip-flow.test.js` | ZIP extraction: valid zip, invalid zip error |
+
 ### 3. Start the API
 
 ```bash
@@ -130,8 +142,7 @@ The response contains the summary as text. The `format` option is not yet used b
 The recommended demo uses a copy of a project in `/tmp` and disables AI to avoid
 latency. Markdown mode writes `README.md` and `docs/` into the analyzed
 repository, so never run it on this repository itself. See the
-[demo guide](demo/README.md) and [presentation](presentation/index.html);
-those links will resolve when the demo kit is merged.
+[demo guide](demo/README.md) and [presentation](presentation/index.html).
 
 ## Fine-tune
 
@@ -139,18 +150,6 @@ The fine-tune uses Llama 3 8B + QLoRA, trained on 26 rows and evaluated on a
 held-out set. v2 scores 84.1% composite vs v1 at 80.5% (+3.6 pp) and the base
 at 81.4% (+2.7 pp). This evaluation covers one repository and 10 documents;
 see the [evaluation summary](training/results/summary.md).
-
-**Test files:**
-| File | Coverage |
-|------|----------|
-| `test/security.test.js` | Security: `validatePath` and `validateRepositorySize` |
-| `test/cloner.test.js` | Cloner: URL validation, repository name extraction, source detection |
-| `test/ai-enhancer.test.js` | AiEnhancer: `postProcess` formatting, fallbacks, deduplication |
-| `test/kt-parser.test.js` | Kotlin parser: imports, classes, functions, exports |
-| `test/dart-parser.test.js` | Dart parser: imports, classes, mixins, enums, extensions, functions, exports |
-| `test/sh-parser.test.js` | Bash parser: imports, functions, exports, curl/wget routes |
-| `test/md-flow.test.js` | Markdown flow: README sections, modules structure, no-package.json fallback |
-| `test/zip-flow.test.js` | ZIP extraction: valid zip, invalid zip error |
 
 ---
 
