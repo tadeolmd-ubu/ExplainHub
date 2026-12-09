@@ -34,8 +34,8 @@ un segundo.
 ## Demo A: análisis determinista sin IA (60–90 s)
 
 Es la demo recomendada. No llama a Ollama, no usa GPU y no usa red. Copia el
-fixture a `/tmp/explainhub-demo`, ejecuta `AnalyzerService` en formato `md` e
-idioma `es`, y genera `README.md` más `docs/src.md`.
+fixture a `/tmp/explainhub-demo` y ejecuta el CLI real en formato `md` e idioma
+`es`, generando `README.md` más `docs/src.md`.
 
 Comando:
 
@@ -43,12 +43,17 @@ Comando:
 bash demo/prepare.sh
 ```
 
+Comando directo equivalente:
+
+```bash
+node src/modules/cli/index.js --path /tmp/explainhub-demo --format md --lang es --no-ai
+```
+
 El script:
 
 1. Borra y recrea `/tmp/explainhub-demo`.
 2. Copia `demo/fixture/` dentro de ese destino.
-3. Ejecuta `AnalyzerService.analyze(destino, "md", "es")` con `OLLAMA_MODEL=`
-   vacío, por lo que la capa de IA se salta.
+3. Ejecuta el CLI en modo no interactivo con `--no-ai`, por lo que la capa de IA se salta.
 4. Muestra los documentos generados, el árbol y las primeras 40 líneas del
    README.
 
@@ -209,9 +214,8 @@ trabaja sobre `/tmp/explainhub-demo`. Nunca se analiza el repo propio en `md`.
 
 ### 10. ¿Hay API?
 
-Sí. `POST /api/analyze` recibe `projectPath` y `language`, y hoy devuelve el
-resumen en texto plano. No expone todavía la generación `md` ni un trabajo
-asíncrono. El CLI y el servicio comparten el mismo `AnalyzerService`.
+La interfaz principal es el CLI. La API HTTP es legacy/opcional: `POST /api/analyze`
+recibe `projectPath` y `language`, y solo devuelve texto plano; no genera `md`.
 
 ### 11. ¿Cómo se evaluó el fine-tune?
 

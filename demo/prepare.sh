@@ -66,15 +66,7 @@ echo "Analizando en formato md, idioma es..."
 START_MS="$(date +%s%3N)"
 (
   cd "$ROOT_DIR"
-  OLLAMA_MODEL= node --input-type=module - "$DEST" <<'NODE'
-import { AnalyzerService } from "./src/core/analyzer/analyzer.service.js";
-
-const destino = process.argv[2];
-const servicio = new AnalyzerService();
-const resultado = await servicio.analyze(destino, "md", "es");
-console.log(resultado.summary);
-console.log(`Proyecto analizado: ${resultado.repoPath}`);
-NODE
+  node src/modules/cli/index.js --path "$DEST" --format md --lang es --no-ai
 )
 END_MS="$(date +%s%3N)"
 ELAPSED_MS="$((END_MS - START_MS))"

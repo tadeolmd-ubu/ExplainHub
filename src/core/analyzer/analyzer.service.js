@@ -105,6 +105,7 @@ export class AnalyzerService {
         entryPoints,
         files,
       });
+      if (!config.ollama.model) return { summary: plainText, repoPath: projectPath };
       try {
         const enhancer = new AiEnhancer();
         const summary = await enhancer.enhance(plainText, format, language);

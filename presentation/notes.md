@@ -166,6 +166,8 @@ Transición: “Todo eso se ve mejor corriéndolo.”
 ### Guion en vivo
 
 1. Ejecutá `explain`.
+   La demo reproducible usa `bash demo/prepare.sh`, que ejecuta
+   `explain --path … --format md --lang es --no-ai`.
 2. Elegí “Ruta en los archivos” → `demo/fixture`.
 3. Formato Markdown; idioma Español.
 4. Mostrá `Document generated: 2 files`.
@@ -299,7 +301,7 @@ Transición: “Con eso claro, lo que sigue es concreto.”
 
 Decir:
 
-- “UI web y API para que el flujo no dependa del CLI.”
+- “API estable y UI web como posibles extensiones futuras.”
 - “Salida no destructiva: nunca pisar un README existente sin confirmación.”
 - “Progreso y streaming, porque la latencia local necesita feedback.”
 - “Más repos de evaluación y revisión humana: sin eso, el número no escala.”

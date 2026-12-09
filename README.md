@@ -2,7 +2,7 @@
 
 ![Tests](https://github.com/tadeolmd-ubu/ExplainHub/actions/workflows/test.yml/badge.svg)
 
-explainHub analyzes any Git repository — clones it, parses its source code via AST, and generates a structured plain-text summary. Optionally enhances the summary with a local LLM (Ollama) to produce a polished narrative report in Spanish or Markdown.
+ExplainHub is a CLI that analyzes Git repositories — cloning them, parsing source code via AST, and generating a structured plain-text summary. It can optionally enhance the summary with a local LLM (Ollama) to produce a polished narrative report in Spanish or Markdown.
 
 ---
 
@@ -97,6 +97,12 @@ explain
 
 Follow the prompts: select input type (URL, local path, .zip), choose format (txt/md), and optionally save the result to a file.
 
+Non-interactive mode:
+
+```bash
+explain --path /ruta/al/proyecto --format md --lang es --no-ai
+```
+
 ### 2. Run tests
 
 ```bash
@@ -125,7 +131,10 @@ npm start
 
 The Express API is available at `http://localhost:3000`.
 
-## API
+## Legacy HTTP API (optional)
+
+The CLI is the primary interface. The optional legacy HTTP API only returns
+plain text and does not generate `md`.
 
 With the server running, analyze a local repository:
 
@@ -139,7 +148,7 @@ The response contains the summary as text. The `format` option is not yet used b
 
 ## Demo
 
-The recommended demo uses a copy of a project in `/tmp` and disables AI to avoid
+The recommended demo uses `demo/prepare.sh`, which runs the CLI with `--no-ai` on a copy of a project in `/tmp` to avoid
 latency. Markdown mode writes `README.md` and `docs/` into the analyzed
 repository, so never run it on this repository itself. See the
 [demo guide](demo/README.md) and [presentation](presentation/index.html).
