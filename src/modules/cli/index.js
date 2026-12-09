@@ -67,7 +67,19 @@ async function main() {
   const args = process.argv.slice(2);
   if (args.length) {
     if (args.includes("--help") || args.includes("-h")) {
-      console.log("Uso: explain [--path <ruta> [--format txt|md] [--lang es|en] [--no-ai]]");
+      console.log(`ExplainHub — CLI de análisis de repositorios
+
+Uso:
+  explain
+  explain --path <ruta> [--format txt|md] [--lang es|en] [--no-ai]
+  explain --help
+
+Opciones:
+  --path <ruta>      Repo local, URL o .zip
+  --format <txt|md>  Formato de salida (default: md)
+  --lang <es|en>     Idioma (default: es)
+  --no-ai            No llamar a Ollama
+  -h, --help         Mostrar esta ayuda`);
       return;
     }
     const options = parseArgs(args);

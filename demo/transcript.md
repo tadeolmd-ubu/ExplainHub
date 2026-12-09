@@ -1,14 +1,20 @@
+# Transcripción de la Demo A
+
+Captura real de la demo; la IA está desactivada y la duración puede variar unos milisegundos.
+
+```text
+$ bash demo/prepare.sh
 Origen:  /tmp/opencode/eh-kit/demo/fixture
 Destino: /tmp/explainhub-demo
 IA:      desactivada (OLLAMA_MODEL=)
 
 Analizando en formato md, idioma es...
-[33m███████╗██╗  ██╗██████╗ ██╗      █████╗ ██╗███╗   ██╗[90m██╗  ██╗██╗   ██╗██████╗ [0m
-[33m██╔════╝╚██╗██╔╝██╔══██╗██║     ██╔══██╗██║████╗  ██║[90m██║  ██║██║   ██║██╔══██╗[0m
-[33m█████╗   ╚███╔╝ ██████╔╝██║     ███████║██║██╔██╗ ██║[90m███████║██║   ██║██████╔╝[0m
-[33m██╔══╝   ██╔██╗ ██╔═══╝ ██║     ██╔══██║██║██║╚██╗██║[90m██╔══██║██║   ██║██╔══██╗[0m
-[33m███████╗██╔╝ ██╗██║     ███████╗██║  ██║██║██║ ╚████║[90m██║  ██║╚██████╔╝██████╔╝[0m
-[33m╚══════╝╚═╝  ╚═╝╚═╝     ╚══════╝╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝[90m╚═╝  ╚═╝ ╚═════╝ ╚═════╝ [0m
+███████╗██╗  ██╗██████╗ ██╗      █████╗ ██╗███╗   ██╗██╗  ██╗██╗   ██╗██████╗
+██╔════╝╚██╗██╔╝██╔══██╗██║     ██╔══██╗██║████╗  ██║██║  ██║██║   ██║██╔══██╗
+█████╗   ╚███╔╝ ██████╔╝██║     ███████║██║██╔██╗ ██║███████║██║   ██║██████╔╝
+██╔══╝   ██╔██╗ ██╔═══╝ ██║     ██╔══██║██║██║╚██╗██║██╔══██║██║   ██║██╔══██╗
+███████╗██╔╝ ██╗██║     ███████╗██║  ██║██║██║ ╚████║██║  ██║╚██████╔╝██████╔╝
+╚══════╝╚═╝  ╚═╝╚═╝     ╚══════╝╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝ ╚═════╝ ╚═════╝
 
 Document generated: 2 files
 Proyecto analizado: /tmp/explainhub-demo
@@ -69,5 +75,6 @@ explainhub-demo/
     └── util.js
 ```
 
-Listo. Duración del análisis: 360 ms
+Listo. Duración del análisis: 368 ms
 Abre el resultado con: cat /tmp/explainhub-demo/README.md
+```
